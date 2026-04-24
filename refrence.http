@@ -1,0 +1,43 @@
+### criar formulario
+POST http://localhost:3000/formularios
+Content-Type: application/json
+
+{
+  "titulo": "Quiz do Filho"
+}
+
+### listar formularios
+GET http://localhost:3000/formularios
+
+### criar questao
+POST http://localhost:3000/questoes
+Content-Type: application/json
+
+{
+  "formulario_id": 1,
+  "pergunta": "Qual o tamanho do meu pé?",
+  "a": "38",
+  "b": "39",
+  "c": "40",
+  "d": "44",
+  "correta": "D",
+  "peso": 10
+}
+
+### buscar formulario completo
+GET http://localhost:3000/formularios/1
+
+### responder formulario
+POST http://localhost:3000/responder
+Content-Type: application/json
+
+{
+  "formulario_id": 1,
+  "nome": "Pai do João",
+  "respostas": [
+    { "questao_id": 1, "resposta": "C" }
+  ]
+}
+
+### ver ranking
+GET http://localhost:3000/ranking/1
